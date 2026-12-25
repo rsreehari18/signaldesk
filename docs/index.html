@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignalDesk · Incident replay</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M0 15H7L12 4L19 24L24 11L27 15H32" fill="none" stroke="#caff69" stroke-width="3"/></svg>SignalDesk</strong><a href="https://github.com/rsreehari18/signaldesk">Java source ↗</a></header>
+<main>
+<section class="hero">
+<div><small>LLM EVALUATION &nbsp; / &nbsp; CHECKOUT</small>
+<h1>Can an alert tell<br>the whole story?</h1>
+<p>One model. Eight synthetic incidents. Compare the same prompt before and after adding telemetry.</p>
+<a id="run">Loading recorded inference…</a></div>
+<div class="score"><small id="metric">SUPPORTED VERDICTS</small><div id="bars"></div>
+<label><input id="strict" type="checkbox" checked> Require a supporting citation or valid abstention</label></div>
+</section>
+<section id="lab" hidden>
+<div class="section"><small>01 &nbsp; CHOOSE AN INCIDENT</small><span id="count"></span></div>
+<nav id="cases" aria-label="Incidents"></nav>
+<div class="section"><small id="alert"></small><b id="truth"></b></div>
+<div id="pair"></div>
+<details open><summary>Inspect the evidence</summary><div id="evidence"></div></details>
+<details><summary>System prompt &amp; evaluation rules</summary><pre id="policy"></pre>
+<p>Java selects the freshest checkout record per source within 15 minutes, up to 240 characters per record. Each run uses temperature 0 and seed 42. The model receives only the system prompt and selected records. Labels and acceptable citations stay outside the prompt.</p>
+<p>Strict scoring checks the cause and a hand-labelled evidence ID. For missing evidence, unknown with NONE earns credit. The grader does not verify explanation text. Latency includes model loading. This small replay cannot predict production accuracy.</p></details>
+</section>
+<footer>SignalDesk &nbsp; / &nbsp; Java 17 + Ollama &nbsp; · &nbsp; Recorded responses, no live inference on this page.</footer>
+</main>
+<script src="desk.js"></script>
+</html>

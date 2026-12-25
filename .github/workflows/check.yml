@@ -1,0 +1,22 @@
+name: Replay checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: bash run.sh ReplayTest
+      - name: Render the recorded comparison in Chrome
+        run: |
+          python3 -m http.server 8079 --directory docs --bind 127.0.0.1 &
+          sleep 1
+          google-chrome --headless --no-sandbox --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8079 > "$RUNNER_TEMP/demo.html"
+          grep -q 'The last connection' "$RUNNER_TEMP/demo.html"
+          grep -q 'Accepted citation' "$RUNNER_TEMP/demo.html"
+          grep -q 'With telemetry' "$RUNNER_TEMP/demo.html"

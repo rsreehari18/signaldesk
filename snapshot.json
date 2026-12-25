@@ -1,0 +1,8 @@
+{
+  "alert": "Checkout requests timing out in eu-west",
+  "records": [
+    {"id":"M1","source":"metrics","minutesAgo":1,"service":"checkout","text":"Tax API latency 14s, database pool 4 of 40 active."},
+    {"id":"L1","source":"logs","minutesAgo":2,"service":"checkout","text":"External tax provider returned 504."},
+    {"id":"D1","source":"deploys","minutesAgo":4,"service":"checkout","text":"v107 release complete."}
+  ]
+}
